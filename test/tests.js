@@ -551,6 +551,27 @@ QUnit.test('should be able to set up a write decoder', function (assert) {
   )
 })
 
+QUnit.test(
+  'converters receive the same name for a non-ASCII cookie',
+  function (assert) {
+    var names = []
+    var cookies = Cookies.withConverter({
+      write: function (value, name) {
+        names.push(name)
+        return value
+      },
+      read: function (value, name) {
+        names.push(name)
+        return value
+      }
+    })
+    cookies.set('茶', 'green')
+    assert.strictEqual(document.cookie, '%E8%8C%B6=green')
+    assert.strictEqual(cookies.get('茶'), 'green')
+    assert.deepEqual(names, ['茶', '茶'])
+  }
+)
+
 QUnit.test('should be able to set up a read decoder', function (assert) {
   document.cookie = 'c=%2B'
   var cookies = Cookies.withConverter({

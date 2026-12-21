@@ -16,7 +16,7 @@ function init(converter, defaultAttributes) {
       attributes.expires = attributes.expires.toUTCString()
     }
 
-    name = encodeURIComponent(name)
+    var encodedName = encodeURIComponent(name)
       .replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent)
       .replace(/[()]/g, escape)
 
@@ -43,7 +43,7 @@ function init(converter, defaultAttributes) {
     }
 
     return (document.cookie =
-      name + '=' + converter.write(value, name) + stringifiedAttributes)
+      encodedName + '=' + converter.write(value, name) + stringifiedAttributes)
   }
 
   function get(name) {

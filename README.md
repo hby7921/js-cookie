@@ -249,6 +249,8 @@ const api = Cookies.withAttributes({ path: '/', domain: '.example.com' })
 
 ## Converters
 
+Both `read` and `write` receive the original cookie name as their second argument. For example, a cookie named `茶` is stored with the name `%E8%8C%B6`, but both converters receive `茶`.
+
 ### Read
 
 Create a new instance of the api that overrides the default decoding implementation. All get methods that rely in a proper decoding to work, such as `Cookies.get()` and `Cookies.get('name')`, will run the given converter for each cookie. The returned value will be used as the cookie value.
